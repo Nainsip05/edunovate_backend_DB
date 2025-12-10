@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+  <h2>Admin Dashboard</h2>
+
+  <h3>Add Teacher</h3>
+  <input id="teacherName" placeholder="Teacher Name" />
+  <input id="teacherEmail" placeholder="Teacher Email" />
+  <button onclick="addTeacher()">Add Teacher</button>
+
+  <h3>Remove Teacher</h3>
+  <input id="teacherId" placeholder="Teacher ID" />
+  <button onclick="removeTeacher()">Remove Teacher</button>
+
+  <script>
+    async function addTeacher() {
+      const name = document.getElementById('teacherName').value;
+      const email = document.getElementById('teacherEmail').value;
+
+      const res = await fetch('http://localhost:5000/api/admin/add-teacher', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'role': 'admin'
+        },
+        body: JSON.stringify({ name, email })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+
+    async function removeTeacher() {
+      const teacherId = document.getElementById('teacherId').value;
+
+      const res = await fetch('http://localhost:5000/api/admin/remove-teacher', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'role': 'admin'
+        },
+        body: JSON.stringify({ teacherId })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+  </script>
+</body>
+</html>

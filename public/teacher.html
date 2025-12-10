@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Panel</title>
+</head>
+<body>
+  <h2>Teacher Dashboard</h2>
+
+  <input id="classId" placeholder="Class ID" /><br><br>
+  <input id="studentId" placeholder="Student ID" /><br><br>
+
+  <button onclick="addStudent()">Add Student</button>
+  <button onclick="removeStudent()">Remove Student</button>
+
+  <script>
+    async function addStudent() {
+      const classId = document.getElementById('classId').value;
+      const studentId = document.getElementById('studentId').value;
+
+      const res = await fetch(`http://localhost:5000/api/class/${classId}/add-student`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'role': 'teacher'
+        },
+        body: JSON.stringify({ studentId })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+
+    async function removeStudent() {
+      const classId = document.getElementById('classId').value;
+      const studentId = document.getElementById('studentId').value;
+
+      const res = await fetch(`http://localhost:5000/api/class/${classId}/remove-student`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'role': 'teacher'
+        },
+        body: JSON.stringify({ studentId })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+  </script>
+</body>
+</html>
